@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cyber Security Awareness</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Inter;
+background:linear-gradient(180deg,#000000,#0f0f0f,#1c1c1c);
+color:#e5e7eb;
+scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 80px;
+background:#050505;
+border-bottom:1px solid rgba(255,255,255,0.05);
+position:sticky;
+top:0;
+}
+
+.logo{
+font-family:Merriweather;
+font-size:22px;
+font-weight:700;
+color:white;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav li{
+cursor:pointer;
+color:#9ca3af;
+transition:.3s;
+}
+
+nav li:hover{
+color:white;
+}
+
+/* HERO */
+
+.hero{
+height:80vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background-image:url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b");
+background-size:cover;
+background-position:center;
+position:relative;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+}
+
+.hero-content{
+position:relative;
+max-width:700px;
+}
+
+.hero h1{
+font-family:Merriweather;
+font-size:56px;
+margin-bottom:10px;
+}
+
+.hero p{
+color:#cbd5f5;
+margin-bottom:25px;
+}
+
+/* BUTTON */
+
+.btn{
+padding:13px 34px;
+border-radius:30px;
+background:#111827;
+border:1px solid rgba(255,255,255,0.1);
+color:white;
+text-decoration:none;
+transition:.3s;
+}
+
+.btn:hover{
+background:#1f2937;
+}
+
+/* SECTION */
+
+section{
+padding:100px 90px;
+transition:.3s;
+}
+
+section:hover{
+background:rgba(255,255,255,0.02);
+}
+
+.section-title{
+font-family:Merriweather;
+font-size:34px;
+text-align:center;
+margin-bottom:60px;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+/* CARD */
+
+.card{
+background:#050505;
+border-radius:12px;
+border:1px solid rgba(255,255,255,0.05);
+padding:24px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+border-color:rgba(255,255,255,0.15);
+}
+
+/* ICON */
+
+.icon{
+font-size:22px;
+color:#9ca3af;
+margin-bottom:10px;
+}
+
+/* THREAT IMAGE */
+
+.threat img{
+width:100%;
+height:160px;
+object-fit:cover;
+border-radius:8px;
+margin-bottom:12px;
+}
+
+/* STATS */
+
+.stat{
+text-align:center;
+}
+
+.stat h3{
+font-size:40px;
+color:white;
+margin-bottom:6px;
+}
+
+/* UPDATE */
+
+.update-date{
+font-size:13px;
+color:#9ca3af;
+margin-top:4px;
+}
+
+/* VIDEO CARDS */
+
+.video-card{
+cursor:pointer;
+position:relative;
+}
+
+.video-card img{
+width:100%;
+border-radius:10px;
+}
+
+.play{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:40px;
+color:white;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:40px;
+border-top:1px solid rgba(255,255,255,0.05);
+color:#9ca3af;
+margin-top:60px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">Cyber Security Awareness</div>
+
+<ul>
+<li onclick="go('stats')">Statistics</li>
+<li onclick="go('threats')">Threats</li>
+<li onclick="go('precautions')">Precautions</li>
+<li onclick="go('updates')">Updates</li>
+<li onclick="go('publications')">Publications</li>
+<li onclick="go('videos')">Learning</li>
+</ul>
+
+</nav>
+
+<div class="hero">
+
+<div class="hero-content">
+
+<h1>Cyber Security Awareness</h1>
+
+<p>Understanding cyber threats and promoting secure digital practices.</p>
+
+<a class="btn" onclick="go('precautions')">Explore Security Practices</a>
+
+</div>
+
+</div>
+
+<section id="stats">
+
+<h2 class="section-title">Cyber Attack Statistics</h2>
+
+<div class="grid">
+
+<div class="card stat">
+<h3>4500+</h3>
+<p>Cyber attacks per day</p>
+</div>
+
+<div class="card stat">
+<h3>3200+</h3>
+<p>Annual data breaches</p>
+</div>
+
+<div class="card stat">
+<h3>91%</h3>
+<p>Attacks from phishing</p>
+</div>
+
+<div class="card stat">
+<h3>$4.35M</h3>
+<p>Average breach cost</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="threats">
+
+<h2 class="section-title">Cyber Threats</h2>
+
+<div class="grid">
+
+<div class="card threat">
+<img src="https://images.unsplash.com/photo-1563986768609-322da13575f3">
+<h3>Phishing</h3>
+<p>Fake emails and websites designed to steal sensitive information.</p>
+</div>
+
+<div class="card threat">
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+<h3>Malware</h3>
+<p>Malicious software used to damage systems or steal data.</p>
+</div>
+
+<div class="card threat">
+<img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c">
+<h3>Ransomware</h3>
+<p>Attackers encrypt files and demand payment.</p>
+</div>
+
+<div class="card threat">
+<img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780">
+<h3>Identity Theft</h3>
+<p>Personal data stolen for financial or identity fraud.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="precautions">
+
+<h2 class="section-title">Cyber Security Precautions</h2>
+
+<div class="grid">
+
+<div class="card">
+<i class="fa-solid fa-lock icon"></i>
+<h3>Strong Passwords</h3>
+<p>Use long unique passwords and password managers.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-shield-halved icon"></i>
+<h3>Two Factor Authentication</h3>
+<p>Add an additional verification layer.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-network-wired icon"></i>
+<h3>Secure Networks</h3>
+<p>Avoid public WiFi for sensitive data.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-rotate icon"></i>
+<h3>Regular Updates</h3>
+<p>Update software to fix vulnerabilities.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="updates">
+
+<h2 class="section-title">Recent Updates</h2>
+
+<div class="grid">
+
+<div class="card">
+<strong>AI-generated phishing attacks increasing globally</strong>
+<div class="update-date">March 2026</div>
+</div>
+
+<div class="card">
+<strong>Enterprise ransomware targeting cloud infrastructure</strong>
+<div class="update-date">January 2026</div>
+</div>
+
+<div class="card">
+<strong>Security flaws discovered in IoT devices</strong>
+<div class="update-date">November 2025</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="publications">
+
+<h2 class="section-title">Recent Publications</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>AI-Driven Threat Detection</h3>
+<p>Dr. Alan Smith • IEEE Security Journal • Feb 2026</p>
+</div>
+
+<div class="card">
+<h3>Cloud Infrastructure Defense</h3>
+<p>Prof. Laura Chen • ACM Cybersecurity Review • Nov 2025</p>
+</div>
+
+<div class="card">
+<h3>Machine Learning Malware Detection</h3>
+<p>Dr. Daniel Foster • Journal of Information Security • Aug 2025</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="videos">
+
+<h2 class="section-title">Educational Videos</h2>
+
+<div class="grid">
+
+<div class="video-card" onclick="openVideo('inWWhr5tnEA')">
+<img src="https://img.youtube.com/vi/inWWhr5tnEA/maxresdefault.jpg">
+<div class="play"><i class="fa-solid fa-play"></i></div>
+</div>
+
+<div class="video-card" onclick="openVideo('U_P23SqJaDc')">
+<img src="https://img.youtube.com/vi/U_P23SqJaDc/maxresdefault.jpg">
+<div class="play"><i class="fa-solid fa-play"></i></div>
+</div>
+
+<div class="video-card" onclick="openVideo('2TofunAI6fU')">
+<img src="https://img.youtube.com/vi/2TofunAI6fU/maxresdefault.jpg">
+<div class="play"><i class="fa-solid fa-play"></i></div>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 Cyber Security Awareness • Varun</p>
+
+</footer>
+
+<script>
+
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function openVideo(id){
+window.open("https://www.youtube.com/watch?v="+id,"_blank");
+}
+
+</script>
+
+</body>
+</html>
