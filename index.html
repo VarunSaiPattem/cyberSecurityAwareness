@@ -2,18 +2,16 @@
 
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Cyber Security Awareness</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
+
+/* ---------- GLOBAL ---------- */
 
 *{
 margin:0;
@@ -23,12 +21,28 @@ box-sizing:border-box;
 
 body{
 font-family:Inter;
-background:linear-gradient(180deg,#000000,#0f0f0f,#1c1c1c);
+background:linear-gradient(180deg,#000,#0a0a0a,#1a1a1a);
 color:#e5e7eb;
 scroll-behavior:smooth;
 }
 
-/* NAVBAR */
+/* subtle grid background */
+
+body::after{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background-image:
+linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+background-size:40px 40px;
+z-index:-1;
+}
+
+/* ---------- NAV ---------- */
 
 nav{
 display:flex;
@@ -39,6 +53,7 @@ background:#050505;
 border-bottom:1px solid rgba(255,255,255,0.05);
 position:sticky;
 top:0;
+z-index:10;
 }
 
 .logo{
@@ -64,7 +79,7 @@ nav li:hover{
 color:white;
 }
 
-/* HERO */
+/* ---------- HERO ---------- */
 
 .hero{
 height:80vh;
@@ -89,23 +104,28 @@ background:rgba(0,0,0,0.75);
 .hero-content{
 position:relative;
 max-width:700px;
+animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-8px)}
+100%{transform:translateY(0)}
 }
 
 .hero h1{
 font-family:Merriweather;
 font-size:56px;
-margin-bottom:10px;
+margin-bottom:12px;
 }
 
 .hero p{
 color:#cbd5f5;
-margin-bottom:25px;
+margin-bottom:26px;
 }
 
-/* BUTTON */
-
 .btn{
-padding:13px 34px;
+padding:12px 32px;
 border-radius:30px;
 background:#111827;
 border:1px solid rgba(255,255,255,0.1);
@@ -118,7 +138,7 @@ transition:.3s;
 background:#1f2937;
 }
 
-/* SECTION */
+/* ---------- SECTIONS ---------- */
 
 section{
 padding:100px 90px;
@@ -136,7 +156,7 @@ text-align:center;
 margin-bottom:60px;
 }
 
-/* GRID */
+/* ---------- GRID ---------- */
 
 .grid{
 display:grid;
@@ -144,22 +164,39 @@ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
 gap:30px;
 }
 
-/* CARD */
+/* ---------- CARD ---------- */
 
 .card{
-background:#050505;
+background:#060606;
 border-radius:12px;
 border:1px solid rgba(255,255,255,0.05);
-padding:24px;
-transition:.3s;
+padding:26px;
+transition:.35s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:2px;
+background:linear-gradient(90deg,transparent,#888,transparent);
+opacity:0;
 }
 
 .card:hover{
 transform:translateY(-6px);
-border-color:rgba(255,255,255,0.15);
+border-color:rgba(255,255,255,0.2);
 }
 
-/* ICON */
+.card:hover::before{
+opacity:1;
+}
+
+/* ---------- ICON ---------- */
 
 .icon{
 font-size:22px;
@@ -167,7 +204,7 @@ color:#9ca3af;
 margin-bottom:10px;
 }
 
-/* THREAT IMAGE */
+/* ---------- THREATS ---------- */
 
 .threat img{
 width:100%;
@@ -177,7 +214,7 @@ border-radius:8px;
 margin-bottom:12px;
 }
 
-/* STATS */
+/* ---------- STAT ---------- */
 
 .stat{
 text-align:center;
@@ -189,15 +226,45 @@ color:white;
 margin-bottom:6px;
 }
 
-/* UPDATE */
+/* ---------- DATA BARS ---------- */
 
-.update-date{
-font-size:13px;
-color:#9ca3af;
-margin-top:4px;
+.bar{
+margin-top:12px;
+height:8px;
+background:#1f1f1f;
+border-radius:20px;
+overflow:hidden;
 }
 
-/* VIDEO CARDS */
+.fill{
+height:100%;
+background:linear-gradient(90deg,#6b7280,#d1d5db);
+}
+
+/* ---------- TIMELINE ---------- */
+
+.timeline{
+max-width:800px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.event{
+background:#060606;
+padding:20px;
+border-left:3px solid #888;
+border-radius:6px;
+}
+
+.date{
+font-size:13px;
+color:#9ca3af;
+margin-top:6px;
+}
+
+/* ---------- VIDEOS ---------- */
 
 .video-card{
 cursor:pointer;
@@ -218,7 +285,7 @@ font-size:40px;
 color:white;
 }
 
-/* FOOTER */
+/* ---------- FOOTER ---------- */
 
 footer{
 text-align:center;
@@ -228,6 +295,19 @@ color:#9ca3af;
 margin-top:60px;
 }
 
+/* ---------- REVEAL ---------- */
+
+.reveal{
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+}
+
+.reveal.show{
+opacity:1;
+transform:none;
+}
+
 </style>
 
 </head>
@@ -235,80 +315,73 @@ margin-top:60px;
 <body>
 
 <nav>
-
 <div class="logo">Cyber Security Awareness</div>
-
 <ul>
 <li onclick="go('stats')">Statistics</li>
 <li onclick="go('threats')">Threats</li>
 <li onclick="go('precautions')">Precautions</li>
+<li onclick="go('analysis')">Risk Analysis</li>
 <li onclick="go('updates')">Updates</li>
-<li onclick="go('publications')">Publications</li>
 <li onclick="go('videos')">Learning</li>
 </ul>
-
 </nav>
 
 <div class="hero">
-
 <div class="hero-content">
-
 <h1>Cyber Security Awareness</h1>
-
-<p>Understanding cyber threats and promoting secure digital practices.</p>
-
-<a class="btn" onclick="go('precautions')">Explore Security Practices</a>
-
+<p>Data-driven insights on cyber threats, attack trends, and secure practices.</p>
+<a class="btn" onclick="go('stats')">Explore Insights</a>
+</div>
 </div>
 
-</div>
-
-<section id="stats">
-
-<h2 class="section-title">Cyber Attack Statistics</h2>
+<section id="stats" class="reveal">
+<h2 class="section-title">Global Cyber Attack Statistics</h2>
 
 <div class="grid">
 
 <div class="card stat">
+<i class="fa-solid fa-bug icon"></i>
 <h3>4500+</h3>
-<p>Cyber attacks per day</p>
+<p>Cyber attacks per day globally</p>
 </div>
 
 <div class="card stat">
+<i class="fa-solid fa-database icon"></i>
 <h3>3200+</h3>
-<p>Annual data breaches</p>
+<p>Data breaches annually</p>
 </div>
 
 <div class="card stat">
+<i class="fa-solid fa-envelope icon"></i>
 <h3>91%</h3>
-<p>Attacks from phishing</p>
+<p>Phishing related breaches</p>
 </div>
 
 <div class="card stat">
+<i class="fa-solid fa-dollar-sign icon"></i>
 <h3>$4.35M</h3>
-<p>Average breach cost</p>
+<p>Average cost of breach</p>
 </div>
 
 </div>
-
 </section>
 
-<section id="threats">
+<section id="threats" class="reveal">
 
-<h2 class="section-title">Cyber Threats</h2>
+<h2 class="section-title">Major Cyber Threat Types</h2>
 
 <div class="grid">
 
 <div class="card threat">
 <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3">
 <h3>Phishing</h3>
-<p>Fake emails and websites designed to steal sensitive information.</p>
+<p>Email-based attacks tricking users into revealing credentials.</p>
 </div>
 
 <div class="card threat">
 <img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
 <h3>Malware</h3>
-<p>Malicious software used to damage systems or steal data.</p>
+<p>Malicious software designed to damage or spy on systems.</p>
 </div>
 
 <div class="card threat">
@@ -320,14 +393,13 @@ margin-top:60px;
 <div class="card threat">
 <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780">
 <h3>Identity Theft</h3>
-<p>Personal data stolen for financial or identity fraud.</p>
+<p>Personal data misuse leading to financial fraud.</p>
 </div>
 
 </div>
-
 </section>
 
-<section id="precautions">
+<section id="precautions" class="reveal">
 
 <h2 class="section-title">Cyber Security Precautions</h2>
 
@@ -341,77 +413,81 @@ margin-top:60px;
 
 <div class="card">
 <i class="fa-solid fa-shield-halved icon"></i>
-<h3>Two Factor Authentication</h3>
-<p>Add an additional verification layer.</p>
+<h3>Two-Factor Authentication</h3>
+<p>Add additional verification layer.</p>
 </div>
 
 <div class="card">
 <i class="fa-solid fa-network-wired icon"></i>
 <h3>Secure Networks</h3>
-<p>Avoid public WiFi for sensitive data.</p>
+<p>Avoid public WiFi for sensitive access.</p>
 </div>
 
 <div class="card">
 <i class="fa-solid fa-rotate icon"></i>
-<h3>Regular Updates</h3>
-<p>Update software to fix vulnerabilities.</p>
+<h3>Software Updates</h3>
+<p>Regular updates patch security vulnerabilities.</p>
 </div>
 
 </div>
-
 </section>
 
-<section id="updates">
+<section id="analysis" class="reveal">
 
-<h2 class="section-title">Recent Updates</h2>
+<h2 class="section-title">Threat Distribution Analysis</h2>
 
 <div class="grid">
 
 <div class="card">
-<strong>AI-generated phishing attacks increasing globally</strong>
-<div class="update-date">March 2026</div>
+<h3>Phishing</h3>
+<div class="bar"><div class="fill" style="width:91%"></div></div>
 </div>
 
 <div class="card">
-<strong>Enterprise ransomware targeting cloud infrastructure</strong>
-<div class="update-date">January 2026</div>
+<h3>Malware</h3>
+<div class="bar"><div class="fill" style="width:70%"></div></div>
 </div>
 
 <div class="card">
-<strong>Security flaws discovered in IoT devices</strong>
-<div class="update-date">November 2025</div>
+<h3>Ransomware</h3>
+<div class="bar"><div class="fill" style="width:55%"></div></div>
+</div>
+
+<div class="card">
+<h3>Insider Threat</h3>
+<div class="bar"><div class="fill" style="width:35%"></div></div>
 </div>
 
 </div>
 
 </section>
 
-<section id="publications">
+<section id="updates" class="reveal">
 
-<h2 class="section-title">Recent Publications</h2>
+<h2 class="section-title">Recent Cyber Incidents</h2>
 
-<div class="grid">
+<div class="timeline">
 
-<div class="card">
-<h3>AI-Driven Threat Detection</h3>
-<p>Dr. Alan Smith • IEEE Security Journal • Feb 2026</p>
+<div class="event">
+<strong>AI-generated phishing campaigns targeting enterprises</strong>
+<div class="date">March 2026</div>
 </div>
 
-<div class="card">
-<h3>Cloud Infrastructure Defense</h3>
-<p>Prof. Laura Chen • ACM Cybersecurity Review • Nov 2025</p>
+<div class="event">
+<strong>Ransomware groups exploiting cloud misconfigurations</strong>
+<div class="date">January 2026</div>
 </div>
 
-<div class="card">
-<h3>Machine Learning Malware Detection</h3>
-<p>Dr. Daniel Foster • Journal of Information Security • Aug 2025</p>
+<div class="event">
+<strong>Researchers uncover critical IoT vulnerabilities</strong>
+<div class="date">November 2025</div>
 </div>
 
 </div>
 
 </section>
 
-<section id="videos">
+<section id="videos" class="reveal">
 
 <h2 class="section-title">Educational Videos</h2>
 
@@ -437,9 +513,7 @@ margin-top:60px;
 </section>
 
 <footer>
-
 <p>© 2026 Cyber Security Awareness • Varun</p>
-
 </footer>
 
 <script>
@@ -449,8 +523,20 @@ document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
 
 function openVideo(id){
-window.open("https://www.youtube.com/watch?v="+id,"_blank");
+window.open("https://youtube.com/watch?v="+id,"_blank");
 }
+
+const reveals=document.querySelectorAll(".reveal");
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+})
+});
+
+reveals.forEach(el=>observer.observe(el));
 
 </script>
 
