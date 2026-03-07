@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 
 <html lang="en">
-
 <head>
 
 <meta charset="UTF-8">
@@ -26,11 +25,12 @@ color:#e6e6e6;
 
 nav{
 display:flex;
-justify-content:space-between;
 align-items:center;
+justify-content:space-between;
 padding:15px 70px;
 background:#202020;
 border-bottom:2px solid #1e3a5f;
+flex-wrap:wrap;
 }
 
 .logo-img{
@@ -67,7 +67,7 @@ margin:auto;
 color:#c9c9c9;
 }
 
-/* cyber grid lines */
+/* cyber grid */
 
 .hero::before{
 content:"";
@@ -99,7 +99,7 @@ rgba(255,0,0,0.05) 82px
 );
 }
 
-/* SECTION */
+/* SECTIONS */
 
 section{
 padding:70px 80px;
@@ -130,10 +130,8 @@ transition:0.3s;
 
 .card:hover{
 border-color:#1e3a5f;
-background:#333333;
+background:#333;
 }
-
-/* IMAGE */
 
 .card img{
 width:100%;
@@ -143,12 +141,9 @@ border-radius:5px;
 margin-bottom:10px;
 }
 
-/* STAT */
-
 .stat{
 font-size:36px;
 font-weight:600;
-margin-bottom:6px;
 }
 
 /* TIMELINE */
@@ -193,7 +188,7 @@ border:1px solid #3a3a3a;
 
 .timeline-date{
 font-size:13px;
-color:#bfbfbf;
+color:#bbb;
 margin-bottom:6px;
 }
 
@@ -210,6 +205,65 @@ margin-top:60px;
 footer p{
 margin:6px;
 color:#c9c9c9;
+}
+
+/* MOBILE */
+
+@media (max-width:900px){
+
+nav{
+padding:15px 20px;
+flex-direction:column;
+gap:10px;
+}
+
+.logo-img{
+height:60px;
+}
+
+.nav-title{
+font-size:18px;
+}
+
+.hero{
+padding:80px 20px;
+}
+
+.hero h1{
+font-size:32px;
+}
+
+section{
+padding:60px 20px;
+}
+
+.timeline::before{
+left:10px;
+}
+
+.timeline-item{
+width:100%;
+padding-left:40px;
+padding-right:10px;
+left:0 !important;
+}
+
+}
+
+@media (max-width:500px){
+
+.hero h1{
+font-size:26px;
+}
+
+.section-title{
+font-size:24px;
+}
+
+.stat{
+font-size:28px;
+}
+
 }
 
 </style>
@@ -287,7 +341,7 @@ occur continuously and reach victims even when they are physically alone.
 
 <div class="card">
 <div class="stat">24%</div>
-<p>teenagers report mental health effects due to cyberbullying.</p>
+<p>teenagers report mental health effects.</p>
 </div>
 
 </div>
@@ -342,15 +396,15 @@ occur continuously and reach victims even when they are physically alone.
 <div class="timeline-content">
 <div class="timeline-date">March 2026</div>
 <h3>School Digital Safety Programs</h3>
-<p>Education boards introduced cyber safety curriculum.</p>
+<p>Schools introduced digital safety curriculum addressing cyberbullying.</p>
 </div>
 </div>
 
 <div class="timeline-item">
 <div class="timeline-content">
 <div class="timeline-date">January 2026</div>
-<h3>Social Media Moderation Improvements</h3>
-<p>Platforms improved harassment detection systems.</p>
+<h3>Moderation Improvements</h3>
+<p>Social media platforms enhanced harassment detection systems.</p>
 </div>
 </div>
 
@@ -358,7 +412,7 @@ occur continuously and reach victims even when they are physically alone.
 <div class="timeline-content">
 <div class="timeline-date">September 2025</div>
 <h3>Global Anti-Cyberbullying Campaign</h3>
-<p>International awareness programs launched.</p>
+<p>International awareness initiatives promoted safer digital environments.</p>
 </div>
 </div>
 
@@ -366,7 +420,7 @@ occur continuously and reach victims even when they are physically alone.
 
 </section>
 
-<!-- PUBLICATIONS TIMELINE -->
+<!-- RESEARCH TIMELINE -->
 
 <section>
 
@@ -378,15 +432,15 @@ occur continuously and reach victims even when they are physically alone.
 <div class="timeline-content">
 <div class="timeline-date">2026</div>
 <h3>Machine Learning Detection of Cyberbullying</h3>
-<p>AI models detecting abusive online comments.</p>
+<p>AI systems detecting abusive language on social media.</p>
 </div>
 </div>
 
 <div class="timeline-item">
 <div class="timeline-content">
 <div class="timeline-date">2025</div>
-<h3>Psychological Effects of Cyberbullying</h3>
-<p>Studies link harassment exposure with anxiety and depression.</p>
+<h3>Psychological Effects Study</h3>
+<p>Research linking cyberbullying exposure with anxiety and depression.</p>
 </div>
 </div>
 
@@ -394,15 +448,13 @@ occur continuously and reach victims even when they are physically alone.
 <div class="timeline-content">
 <div class="timeline-date">2024</div>
 <h3>Cyberbullying Pattern Analysis</h3>
-<p>Social network analysis of online harassment patterns.</p>
+<p>Social network analysis studying harassment spread in communities.</p>
 </div>
 </div>
 
 </div>
 
 </section>
-
-<!-- FOOTER -->
 
 <footer>
 
@@ -418,5 +470,4 @@ VIT-AP University and Maa Manikeswari University
 </footer>
 
 </body>
-
 </html>
