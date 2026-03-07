@@ -1,311 +1,215 @@
 <!DOCTYPE html>
 
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cyber Security Awareness</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<title>Cyberbullying Awareness Research Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 
 <style>
 
-/* ---------- GLOBAL ---------- */
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
+/* GLOBAL */
 
 body{
 font-family:Inter;
-background:linear-gradient(180deg,#000,#0a0a0a,#1a1a1a);
-color:#e5e7eb;
-scroll-behavior:smooth;
+margin:0;
+background:#1a1a1a;
+color:#e6e6e6;
 }
 
-/* subtle grid background */
-
-body::after{
-content:"";
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-background-image:
-linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-background-size:40px 40px;
-z-index:-1;
-}
-
-/* ---------- NAV ---------- */
+/* NAVBAR */
 
 nav{
 display:flex;
 justify-content:space-between;
 align-items:center;
-padding:20px 80px;
-background:#050505;
-border-bottom:1px solid rgba(255,255,255,0.05);
-position:sticky;
-top:0;
-z-index:10;
+padding:15px 70px;
+background:#202020;
+border-bottom:2px solid #1e3a5f;
 }
 
-.logo{
-font-family:Merriweather;
+.logo-img{
+height:80px;
+object-fit:contain;
+}
+
+.nav-title{
 font-size:22px;
-font-weight:700;
-color:white;
+font-weight:600;
+text-align:center;
+flex:1;
 }
 
-nav ul{
-display:flex;
-gap:30px;
-list-style:none;
-}
-
-nav li{
-cursor:pointer;
-color:#9ca3af;
-transition:.3s;
-}
-
-nav li:hover{
-color:white;
-}
-
-/* ---------- HERO ---------- */
+/* HERO */
 
 .hero{
-height:80vh;
-display:flex;
-align-items:center;
-justify-content:center;
+padding:120px 80px;
 text-align:center;
-background-image:url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b");
-background-size:cover;
-background-position:center;
-position:relative;
-}
-
-.hero::before{
-content:"";
-position:absolute;
-width:100%;
-height:100%;
-background:rgba(0,0,0,0.75);
-}
-
-.hero-content{
-position:relative;
-max-width:700px;
-animation:float 6s ease-in-out infinite;
-}
-
-@keyframes float{
-0%{transform:translateY(0)}
-50%{transform:translateY(-8px)}
-100%{transform:translateY(0)}
-}
-
-.hero h1{
-font-family:Merriweather;
-font-size:56px;
-margin-bottom:12px;
-}
-
-.hero p{
-color:#cbd5f5;
-margin-bottom:26px;
-}
-
-.btn{
-padding:12px 32px;
-border-radius:30px;
-background:#111827;
-border:1px solid rgba(255,255,255,0.1);
-color:white;
-text-decoration:none;
-transition:.3s;
-}
-
-.btn:hover{
-background:#1f2937;
-}
-
-/* ---------- SECTIONS ---------- */
-
-section{
-padding:100px 90px;
-transition:.3s;
-}
-
-section:hover{
-background:rgba(255,255,255,0.02);
-}
-
-.section-title{
-font-family:Merriweather;
-font-size:34px;
-text-align:center;
-margin-bottom:60px;
-}
-
-/* ---------- GRID ---------- */
-
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-gap:30px;
-}
-
-/* ---------- CARD ---------- */
-
-.card{
-background:#060606;
-border-radius:12px;
-border:1px solid rgba(255,255,255,0.05);
-padding:26px;
-transition:.35s;
+background:#242424;
+border-bottom:3px solid #1e3a5f;
 position:relative;
 overflow:hidden;
 }
 
-.card::before{
+.hero h1{
+font-size:42px;
+margin-bottom:10px;
+}
+
+.hero p{
+max-width:700px;
+margin:auto;
+color:#c9c9c9;
+}
+
+/* cyber grid lines */
+
+.hero::before{
 content:"";
 position:absolute;
 top:0;
 left:0;
 width:100%;
-height:2px;
-background:linear-gradient(90deg,transparent,#888,transparent);
-opacity:0;
+height:100%;
+background:repeating-linear-gradient(
+90deg,
+transparent,
+transparent 60px,
+rgba(0,255,100,0.05) 62px
+);
+}
+
+.hero::after{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:repeating-linear-gradient(
+0deg,
+transparent,
+transparent 80px,
+rgba(255,0,0,0.05) 82px
+);
+}
+
+/* SECTION */
+
+section{
+padding:70px 80px;
+}
+
+.section-title{
+font-size:30px;
+margin-bottom:30px;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+/* CARD */
+
+.card{
+background:#2b2b2b;
+border:1px solid #3a3a3a;
+border-radius:8px;
+padding:22px;
+transition:0.3s;
 }
 
 .card:hover{
-transform:translateY(-6px);
-border-color:rgba(255,255,255,0.2);
+border-color:#1e3a5f;
+background:#333333;
 }
 
-.card:hover::before{
-opacity:1;
-}
+/* IMAGE */
 
-/* ---------- ICON ---------- */
-
-.icon{
-font-size:22px;
-color:#9ca3af;
-margin-bottom:10px;
-}
-
-/* ---------- THREATS ---------- */
-
-.threat img{
+.card img{
 width:100%;
 height:160px;
 object-fit:cover;
-border-radius:8px;
-margin-bottom:12px;
+border-radius:5px;
+margin-bottom:10px;
 }
 
-/* ---------- STAT ---------- */
+/* STAT */
 
 .stat{
-text-align:center;
-}
-
-.stat h3{
-font-size:40px;
-color:white;
+font-size:36px;
+font-weight:600;
 margin-bottom:6px;
 }
 
-/* ---------- DATA BARS ---------- */
-
-.bar{
-margin-top:12px;
-height:8px;
-background:#1f1f1f;
-border-radius:20px;
-overflow:hidden;
-}
-
-.fill{
-height:100%;
-background:linear-gradient(90deg,#6b7280,#d1d5db);
-}
-
-/* ---------- TIMELINE ---------- */
+/* TIMELINE */
 
 .timeline{
-max-width:800px;
-margin:auto;
-display:flex;
-flex-direction:column;
-gap:20px;
-}
-
-.event{
-background:#060606;
-padding:20px;
-border-left:3px solid #888;
-border-radius:6px;
-}
-
-.date{
-font-size:13px;
-color:#9ca3af;
-margin-top:6px;
-}
-
-/* ---------- VIDEOS ---------- */
-
-.video-card{
-cursor:pointer;
 position:relative;
+max-width:900px;
+margin:auto;
 }
 
-.video-card img{
-width:100%;
-border-radius:10px;
-}
-
-.play{
+.timeline::before{
+content:"";
 position:absolute;
-top:50%;
 left:50%;
-transform:translate(-50%,-50%);
-font-size:40px;
-color:white;
+width:3px;
+background:#1e3a5f;
+top:0;
+bottom:0;
 }
 
-/* ---------- FOOTER ---------- */
+.timeline-item{
+position:relative;
+width:50%;
+padding:20px 40px;
+}
+
+.timeline-item:nth-child(odd){
+left:0;
+}
+
+.timeline-item:nth-child(even){
+left:50%;
+}
+
+.timeline-content{
+background:#2b2b2b;
+padding:20px;
+border-radius:6px;
+border-left:4px solid #1e3a5f;
+border:1px solid #3a3a3a;
+}
+
+.timeline-date{
+font-size:13px;
+color:#bfbfbf;
+margin-bottom:6px;
+}
+
+/* FOOTER */
 
 footer{
+background:#202020;
 text-align:center;
-padding:40px;
-border-top:1px solid rgba(255,255,255,0.05);
-color:#9ca3af;
+padding:45px;
+border-top:2px solid #1e3a5f;
 margin-top:60px;
 }
 
-/* ---------- REVEAL ---------- */
-
-.reveal{
-opacity:0;
-transform:translateY(50px);
-transition:1s;
-}
-
-.reveal.show{
-opacity:1;
-transform:none;
+footer p{
+margin:6px;
+color:#c9c9c9;
 }
 
 </style>
@@ -314,231 +218,205 @@ transform:none;
 
 <body>
 
+<!-- NAVBAR -->
+
 <nav>
-<div class="logo">Cyber Security Awareness</div>
-<ul>
-<li onclick="go('stats')">Statistics</li>
-<li onclick="go('threats')">Threats</li>
-<li onclick="go('precautions')">Precautions</li>
-<li onclick="go('analysis')">Risk Analysis</li>
-<li onclick="go('updates')">Updates</li>
-<li onclick="go('videos')">Learning</li>
-</ul>
+
+<img class="logo-img"
+src="https://imgs.search.brave.com/0MmhntPStDedwg_rOlga_-JNIlxcXGm6gAS1wdB9-Do/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly92aXRh/cC5hYy5pbi9hc3Nl/dHMvaW1hZ2VzL2xv/Z29zL3ZpdGFwbmV3/bG9nby5wbmc">
+
+<div class="nav-title">
+Cyberbullying Awareness Research Portal
+</div>
+
+<img class="logo-img"
+src="https://imgs.search.brave.com/BtWb7JSuzYVYyhM9hrSttjQ9cDjYvRMPZ8dsxIpSJGk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9rdXdl/YnNpdGUuczMuYW1h/em9uYXdzLmNvbS9z/dGF0aWMva3V3ZWJz/aXRlL2ltZy9tbXUt/bG9nby13aXRoLWVz/dGQuanBn">
+
 </nav>
 
+<!-- HERO -->
+
 <div class="hero">
-<div class="hero-content">
-<h1>Cyber Security Awareness</h1>
-<p>Data-driven insights on cyber threats, attack trends, and secure practices.</p>
-<a class="btn" onclick="go('stats')">Explore Insights</a>
-</div>
-</div>
 
-<section id="stats" class="reveal">
-<h2 class="section-title">Global Cyber Attack Statistics</h2>
+<h1>Cyberbullying Awareness</h1>
 
-<div class="grid">
-
-<div class="card stat">
-<i class="fa-solid fa-bug icon"></i>
-<h3>4500+</h3>
-<p>Cyber attacks per day globally</p>
-</div>
-
-<div class="card stat">
-<i class="fa-solid fa-database icon"></i>
-<h3>3200+</h3>
-<p>Data breaches annually</p>
-</div>
-
-<div class="card stat">
-<i class="fa-solid fa-envelope icon"></i>
-<h3>91%</h3>
-<p>Phishing related breaches</p>
-</div>
-
-<div class="card stat">
-<i class="fa-solid fa-dollar-sign icon"></i>
-<h3>$4.35M</h3>
-<p>Average cost of breach</p>
-</div>
+<p>
+A research-oriented platform focusing on cyberbullying trends,
+statistics, impacts, and prevention strategies in digital communities.
+</p>
 
 </div>
+
+<!-- ABOUT -->
+
+<section>
+
+<h2 class="section-title">About Cyberbullying</h2>
+
+<p>
+Cyberbullying refers to harassment conducted through digital platforms
+such as social media, messaging applications, gaming platforms,
+and online forums. Unlike traditional bullying, cyberbullying can
+occur continuously and reach victims even when they are physically alone.
+</p>
+
 </section>
 
-<section id="threats" class="reveal">
+<!-- STATISTICS -->
 
-<h2 class="section-title">Major Cyber Threat Types</h2>
+<section>
 
-<div class="grid">
-
-<div class="card threat">
-<img src="https://images.unsplash.com/photo-1563986768609-322da13575f3">
-<h3>Phishing</h3>
-<p>Email-based attacks tricking users into revealing credentials.</p>
-</div>
-
-<div class="card threat">
-<img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
-<h3>Malware</h3>
-<p>Malicious software designed to damage or spy on systems.</p>
-</div>
-
-<div class="card threat">
-<img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c">
-<h3>Ransomware</h3>
-<p>Attackers encrypt files and demand payment.</p>
-</div>
-
-<div class="card threat">
-<img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780">
-<h3>Identity Theft</h3>
-<p>Personal data misuse leading to financial fraud.</p>
-</div>
-
-</div>
-</section>
-
-<section id="precautions" class="reveal">
-
-<h2 class="section-title">Cyber Security Precautions</h2>
+<h2 class="section-title">Cyberbullying Statistics</h2>
 
 <div class="grid">
 
 <div class="card">
-<i class="fa-solid fa-lock icon"></i>
-<h3>Strong Passwords</h3>
-<p>Use long unique passwords and password managers.</p>
+<div class="stat">37%</div>
+<p>young people aged 12–17 report experiencing cyberbullying.</p>
 </div>
 
 <div class="card">
-<i class="fa-solid fa-shield-halved icon"></i>
-<h3>Two-Factor Authentication</h3>
-<p>Add additional verification layer.</p>
+<div class="stat">16%</div>
+<p>students report frequent online harassment.</p>
 </div>
 
 <div class="card">
-<i class="fa-solid fa-network-wired icon"></i>
-<h3>Secure Networks</h3>
-<p>Avoid public WiFi for sensitive access.</p>
+<div class="stat">57%</div>
+<p>upper estimate of global youth exposure.</p>
 </div>
 
 <div class="card">
-<i class="fa-solid fa-rotate icon"></i>
-<h3>Software Updates</h3>
-<p>Regular updates patch security vulnerabilities.</p>
-</div>
-
-</div>
-</section>
-
-<section id="analysis" class="reveal">
-
-<h2 class="section-title">Threat Distribution Analysis</h2>
-
-<div class="grid">
-
-<div class="card">
-<h3>Phishing</h3>
-<div class="bar"><div class="fill" style="width:91%"></div></div>
-</div>
-
-<div class="card">
-<h3>Malware</h3>
-<div class="bar"><div class="fill" style="width:70%"></div></div>
-</div>
-
-<div class="card">
-<h3>Ransomware</h3>
-<div class="bar"><div class="fill" style="width:55%"></div></div>
-</div>
-
-<div class="card">
-<h3>Insider Threat</h3>
-<div class="bar"><div class="fill" style="width:35%"></div></div>
+<div class="stat">24%</div>
+<p>teenagers report mental health effects due to cyberbullying.</p>
 </div>
 
 </div>
 
 </section>
 
-<section id="updates" class="reveal">
+<!-- FORMS -->
 
-<h2 class="section-title">Recent Cyber Incidents</h2>
+<section>
+
+<h2 class="section-title">Forms of Cyberbullying</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3">
+<h3>Online Harassment</h3>
+<p>Repeated threatening or insulting messages online.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+<h3>Public Shaming</h3>
+<p>Spreading rumors or embarrassing content on social media.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c">
+<h3>Impersonation</h3>
+<p>Fake profiles used to post harmful content pretending to be someone else.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+<h3>Online Exclusion</h3>
+<p>Deliberately excluding someone from online communities.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- EVENTS TIMELINE -->
+
+<section>
+
+<h2 class="section-title">Recent Cyberbullying Events</h2>
 
 <div class="timeline">
 
-<div class="event">
-<strong>AI-generated phishing campaigns targeting enterprises</strong>
-<div class="date">March 2026</div>
+<div class="timeline-item">
+<div class="timeline-content">
+<div class="timeline-date">March 2026</div>
+<h3>School Digital Safety Programs</h3>
+<p>Education boards introduced cyber safety curriculum.</p>
+</div>
 </div>
 
-<div class="event">
-<strong>Ransomware groups exploiting cloud misconfigurations</strong>
-<div class="date">January 2026</div>
+<div class="timeline-item">
+<div class="timeline-content">
+<div class="timeline-date">January 2026</div>
+<h3>Social Media Moderation Improvements</h3>
+<p>Platforms improved harassment detection systems.</p>
+</div>
 </div>
 
-<div class="event">
-<strong>Researchers uncover critical IoT vulnerabilities</strong>
-<div class="date">November 2025</div>
+<div class="timeline-item">
+<div class="timeline-content">
+<div class="timeline-date">September 2025</div>
+<h3>Global Anti-Cyberbullying Campaign</h3>
+<p>International awareness programs launched.</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- PUBLICATIONS TIMELINE -->
+
+<section>
+
+<h2 class="section-title">Research Publications Timeline</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<div class="timeline-content">
+<div class="timeline-date">2026</div>
+<h3>Machine Learning Detection of Cyberbullying</h3>
+<p>AI models detecting abusive online comments.</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-content">
+<div class="timeline-date">2025</div>
+<h3>Psychological Effects of Cyberbullying</h3>
+<p>Studies link harassment exposure with anxiety and depression.</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-content">
+<div class="timeline-date">2024</div>
+<h3>Cyberbullying Pattern Analysis</h3>
+<p>Social network analysis of online harassment patterns.</p>
+</div>
 </div>
 
 </div>
 
 </section>
 
-<section id="videos" class="reveal">
-
-<h2 class="section-title">Educational Videos</h2>
-
-<div class="grid">
-
-<div class="video-card" onclick="openVideo('inWWhr5tnEA')">
-<img src="https://img.youtube.com/vi/inWWhr5tnEA/maxresdefault.jpg">
-<div class="play"><i class="fa-solid fa-play"></i></div>
-</div>
-
-<div class="video-card" onclick="openVideo('U_P23SqJaDc')">
-<img src="https://img.youtube.com/vi/U_P23SqJaDc/maxresdefault.jpg">
-<div class="play"><i class="fa-solid fa-play"></i></div>
-</div>
-
-<div class="video-card" onclick="openVideo('2TofunAI6fU')">
-<img src="https://img.youtube.com/vi/2TofunAI6fU/maxresdefault.jpg">
-<div class="play"><i class="fa-solid fa-play"></i></div>
-</div>
-
-</div>
-
-</section>
+<!-- FOOTER -->
 
 <footer>
-<p>© 2026 Cyber Security Awareness • Varun</p>
+
+<p>Cyberbullying Awareness Research Portal</p>
+
+<p>
+Academic collaboration between
+VIT-AP University and Maa Manikeswari University
+</p>
+
+<p>© 2026 Varun</p>
+
 </footer>
 
-<script>
-
-function go(id){
-document.getElementById(id).scrollIntoView({behavior:"smooth"});
-}
-
-function openVideo(id){
-window.open("https://youtube.com/watch?v="+id,"_blank");
-}
-
-const reveals=document.querySelectorAll(".reveal");
-
-const observer=new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add("show");
-}
-})
-});
-
-reveals.forEach(el=>observer.observe(el));
-
-</script>
-
 </body>
+
 </html>
